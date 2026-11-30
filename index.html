@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adrian Malai | Técnico de sistemas y redes</title>
+  <meta name="description" content="Portfolio de Adrian Malai, técnico de sistemas y redes en Barcelona: experiencia en OpenTech, homelab con Proxmox y formación en ASIX.">
+  <meta property="og:title" content="Adrian Malai | Técnico de sistemas y redes">
+  <meta property="og:description" content="Un portfolio con forma de mapa de red: acércate a cada nodo para ver más.">
+  <meta name="theme-color" content="#F4F2ED">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Capa fija: no se mueve con el mapa -->
+  <header class="barra-superior">
+    <a class="saltar" href="#cv">Ir a la versión CV</a>
+    <div class="marca">
+      <h1>Adrian Malai</h1>
+      <p>Técnico de sistemas y redes</p>
+    </div>
+    <div class="acciones">
+      <button id="boton-cv" class="boton">Ver como CV</button>
+      <button id="boton-tema" class="boton boton-icono" aria-pressed="false" aria-label="Cambiar a tema oscuro">
+        <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+        <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- El mapa: #mundo se mueve y escala entero con una sola transform -->
+  <main id="mapa" class="mapa" aria-label="Mapa del portfolio. Usa Tab para recorrer los nodos y Enter para abrirlos.">
+    <div id="mundo" class="mundo">
+      <svg id="cables" class="cables" aria-hidden="true"></svg>
+    </div>
+  </main>
+
+  <!-- Controles fijos -->
+  <section class="pie" aria-label="Controles del mapa">
+    <svg id="minimapa" class="minimapa" aria-hidden="true"></svg>
+    <p id="ayuda" class="ayuda" aria-live="polite"></p>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button id="zoom-menos" class="boton boton-icono" aria-label="Alejar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+      </button>
+      <span id="zoom-valor" class="zoom-valor">50 %</span>
+      <button id="zoom-mas" class="boton boton-icono" aria-label="Acercar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>
+      </button>
+      <button id="vista-general" class="boton">Vista general</button>
+    </div>
+  </section>
+
+  <!-- Panel de detalle (tercer nivel de la divulgación progresiva) -->
+  <aside id="panel" class="panel" aria-labelledby="panel-titulo" hidden>
+    <div class="panel-barra">
+      <span id="panel-cinta" class="cinta"></span>
+      <button class="panel-cerrar boton boton-icono" aria-label="Cerrar panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="panel-scroll">
+      <div id="panel-contenido" class="panel-contenido"></div>
+      <nav id="panel-nav" class="panel-nav" aria-label="Recorrido"></nav>
+    </div>
+  </aside>
+
+  <!-- Vista CV: lineal, para leer rápido o imprimir -->
+  <section id="cv" class="cv" aria-label="Currículum" hidden>
+    <div class="cv-barra">
+      <button id="cv-volver" class="boton">Volver al mapa</button>
+      <button id="cv-pdf" class="boton boton-principal">Descargar PDF</button>
+    </div>
+    <article id="cv-hoja" class="cv-hoja"></article>
+  </section>
+
+  <noscript>
+    <p class="sin-js">Este portfolio necesita JavaScript para el mapa. Puedes escribirme a
+      <a href="mailto:Adrian_Malai2004@hotmail.com">Adrian_Malai2004@hotmail.com</a> o verme en
+      <a href="https://www.linkedin.com/in/adrian-malai">LinkedIn</a>.</p>
+  </noscript>
+
+  <!-- Orden importante: primero los datos, después quien los usa -->
+  <script src="js/contenido.js"></script>
+  <script src="js/diagramas.js"></script>
+  <script src="js/lienzo.js"></script>
+  <script src="js/interfaz.js"></script>
+</body>
+</html>
